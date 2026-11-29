@@ -66,7 +66,7 @@ $listings = $stmt->fetchAll();
             <a href="login.html">Sign in</a>
             <a href="index.html">Browse</a>
             <a href="messages.html">Messages</a>
-            <a href="profile.php">Profile</a>
+            <a href="profile.php" class="current-page">Profile</a>
             <a href="cart.html">Cart</a>
         </nav>
 
