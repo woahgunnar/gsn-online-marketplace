@@ -104,9 +104,8 @@ $listings = $stmt->fetchAll();
                 </p>
             <?php endif; ?>
 
-            <form action="add-product.php"
-                  method="POST"
-                  enctype="multipart/form-data">
+            <form action="backend/add-product.php"
+                  method="POST">
 
                 <label for="name">Product Name</label>
 
