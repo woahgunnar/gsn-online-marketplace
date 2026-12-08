@@ -126,7 +126,7 @@ foreach ($items as $item) {
           </div>
 
           <form action="backend/cart-handler.php" method="post"
-            onsubmit="return confirm('This will simulate acheckout. No purchase or payment will occur.');">
+            onsubmit="return confirm('This will simulate a checkout. No purchase or payment will occur.');">
 
             <input type="hidden" name="action" value="checkout">
 
