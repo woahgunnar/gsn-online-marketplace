@@ -3,7 +3,7 @@
 session_start();
 
 if (!isset($_SESSION["user_id"])) {
-  header("Location: login.html");
+  header("Location: login.php");
   exit();
 }
 ?>
@@ -41,11 +41,11 @@ if (!isset($_SESSION["user_id"])) {
 
       <!-- navigation menu -->
       <nav aria-label="Main navigation">
-        <a href="login.html">Sign in</a>
+        <a href="login.php">Sign in</a>
         <a href="index.html">Browse</a>
         <a href="messages.html">Messages</a>
         <a href="profile.php" aria-current="page">Profile</a>
-        <a href="cart.html">Cart</a>
+        <a href="cart.php">Cart</a>
       </nav>
     </div>
   </header>

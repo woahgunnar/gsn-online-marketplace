@@ -88,7 +88,7 @@ form.addEventListener("submit", async function (event) {
     }
 
     // redirect the user to the login page after registration
-    window.location.href = "login.html";
+    window.location.href = "login.php";
 
 } catch(error) {
   console.error(error);

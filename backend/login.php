@@ -1,6 +1,6 @@
 <?php
 session_start();
-require "db.php";
+require_once __DIR__ . "/db.php";
 
 // only allow POST requests
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -25,7 +25,7 @@ $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
 // verify the password
 if (!$user || !password_verify($password, $user["password_hash"])) {
-    header("Location: ../login.html?error=invalid");
+    header("Location: ../login.php?error=invalid");
     exit();
 }
 

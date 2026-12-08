@@ -1,13 +1,12 @@
-
 <?php
 
 session_start();
 
-require_once 'db.php';
+require_once __DIR__ . "/db.php";
 
 //ensure user log in
 if (!isset($_SESSION['user_id'])) {
-    header("Location: ../login.html");
+    header("Location: ../login.php");
     exit();
 }
 
@@ -24,7 +23,6 @@ $userID = (int) $_SESSION['user_id'];
 $name = trim($_POST['name'] ?? '');
 $description = trim($_POST['description'] ?? '');
 $price = trim($_POST['price'] ?? '');
-$imageURL = trim($_POST['image_url'] ?? '');
 
 //product name check
 if (
@@ -41,24 +39,39 @@ if (!preg_match('/^\d{1,8}(\.\d{1,2})?$/', $price)) {
     exit();
 }
 
-//Validate uploaded image URL length
-if (strlen($imageURL) > 255) {
+// IMAGE STUFF
+// get the uploaded image file
+$image = $_FILES["product_image"] ?? null;
+
+// validate the uploaded image
+if (!$image || ($image["error"] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
     header("Location: ../my-listings.php?error=1");
     exit();
 }
 
-// Validate image URL
-$urlParts = parse_url($imageURL);
-
-if (
-    !filter_var($imageURL, FILTER_VALIDATE_URL) ||
-    !is_array($urlParts) ||
-    !isset($urlParts['scheme'], $urlParts['host']) ||
-    strtolower($urlParts['scheme']) !== 'https'
-) {
+// limit the size to 5mb
+if($image["size"] > 5 * 1024 * 1024) {
     header("Location: ../my-listings.php?error=1");
     exit();
 }
+
+$allowedTypes = ["image/jpeg" => "jpg", "image/png" => "png", "image/webp" => "webp"];
+$mimeType = (new finfo(FILEINFO_MIME_TYPE))->file($image["tmp_name"]);
+
+$uploadDir = __DIR__ . "/../product-images/";
+if (!is_dir($uploadDir) && !mkdir($uploadDir, 0755 , true)) {
+    header("Location: ../my-listings.php?error=1");
+    exit();
+}
+
+// generate a unique filename for the uploaded image and store it
+$fileName = bin2hex(random_bytes(16)) . "." . $allowedTypes[$mimeType];
+$savedFile = $uploadDir . $fileName;
+if (!move_uploaded_file($image["tmp_name"], $savedFile)) {
+    header("Location: ../my-listings.php?error=1");
+    exit();
+}
+$imagePath = "product-images/" . $fileName;
 
 try {
 
@@ -75,7 +88,7 @@ try {
         ':name' => $name,
         ':description' => $description,
         ':price' => $price,
-        ':image_url' => $imageURL
+        ':image_url' => $imagePath
     ]);
 
     // Redirect after successful insertion

@@ -4,32 +4,32 @@ const recommended = [
   {
     name: "Goody gumdrops",
     link: "index.html",
-    img: "images/product-placeholder.gif",
+    img: "images/icon-cart.jpg",
   },
   {
     name: "Goober guts",
     link: "index.html",
-    img: "images/product-placeholder.gif",
+    img: "images/icon-cart.jpg",
   },
   {
     name: "Scooby Snacks",
     link: "index.html",
-    img: "images/product-placeholder.gif",
+    img: "images/icon-cart.jpg",
   },
   {
     name: "Krabby patty",
     link: "index.html",
-    img: "images/product-placeholder.gif",
+    img: "images/icon-cart.jpg",
   },
   {
     name: "Shrek bath water",
     link: "index.html",
-    img: "images/product-placeholder.gif",
+    img: "images/icon-cart.jpg",
   },
   {
     name: "placeholder",
     link: "index.html",
-    img: "images/product-placeholder.gif",
+    img: "images/icon-cart.jpg",
   },
 ];
 

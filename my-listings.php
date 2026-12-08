@@ -5,7 +5,7 @@ require_once __DIR__ . "/backend/db.php";
 
 // Verify login
 if (!isset($_SESSION['user_id'])) {
-    header("Location: login.html");
+    header("Location: login.php");
     exit();
 }
 
@@ -63,11 +63,11 @@ $listings = $stmt->fetchAll();
         </div>
 
         <nav aria-label="Main navigation">
-            <a href="login.html">Sign in</a>
+            <a href="login.php">Sign in</a>
             <a href="index.html">Browse</a>
             <a href="messages.html">Messages</a>
             <a href="profile.php" class="current-page">Profile</a>
-            <a href="cart.html">Cart</a>
+            <a href="cart.php">Cart</a>
         </nav>
 
     </div>
@@ -105,7 +105,8 @@ $listings = $stmt->fetchAll();
             <?php endif; ?>
 
             <form action="backend/add-product.php"
-                  method="POST">
+                  method="POST"
+                  enctype="multipart/form-data">
 
                 <label for="name">Product Name</label>
 
@@ -131,24 +132,12 @@ $listings = $stmt->fetchAll();
                        step="0.01"
                        required />
 
-                <label for="image_url">Product Image URL</label>
-        	<input type="url"
-               		id="image_url"
-               		name="image_url"
-               		maxlength="255"
-               		placeholder="https://example.com/image.jpg"
+                <label for="product_image">Product Image</label>
+        	<input type="file"
+               		id="product_image"
+               		name="product_image"
+               		accept="image/jpeg,image/png,image/webp"
                		required>
-
-		<div class="image-preview-container">
-		    <p>Image Preview:</p>
-		    <img
-		        id="imagePreview"
-		        src=""
-		        alt="Product image preview"
-		        hidden
-		    >
-		    <p id="previewMessage">Enter an image URL to see a preview.</p>
-		</div>
 
                 <button type="submit">
                     Add Listing
@@ -238,8 +227,6 @@ $listings = $stmt->fetchAll();
         <a href="support.html">Help & Support</a>
     </div>
 </footer>
-
-<script src="js/imagePreview.js" defer></script>
 
 </body>
 </html>

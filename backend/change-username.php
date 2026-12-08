@@ -1,10 +1,10 @@
 <?php
 session_start();
-require "db.php";
+require_once __DIR__ . "/db.php";
 
 // if the user isn't logged in, take them to the login page
 if (!isset($_SESSION["user_id"])) {
-    header("Location: ../login.html");
+    header("Location: ../login.php");
     exit();
 }
 
