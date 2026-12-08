@@ -1,20 +1,103 @@
 .image-preview-container {
-    margin-top: 1rem;
+  margin-top: 1rem;
 }
 
 #imagePreview {
-    display: block;
-    max-width: 100%;
-    max-height: 15rem;
-    object-fit: contain;
-    margin-top: 0.5rem;
-    border-radius: 0.5rem;
+  display: block;
+  max-width: 100%;
+  max-height: 15rem;
+  object-fit: contain;
+  margin-top: 0.5rem;
+  border-radius: 0.5rem;
 }
 
 #imagePreview[hidden] {
-    display: none;
+  display: none;
 }
 
 #previewMessage {
-    font-size: 0.9rem;
+  font-size: 0.9rem;
+}
+
+.listings-header {
+  display: flex;
+  align-items: center;
+  position: relative;
+  margin-bottom: 35px;
+}
+
+.listings-header h2 {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  white-space: nowrap;
+  font-size: 36px;
+}
+
+/* listing form section */
+.listing-form form {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 8px;
+  row-gap: 8px;
+  width: 100%;
+  max-width: 600px;
+  margin: 30px auto;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #a98450;
+}
+
+.listing-form input[type="text"],
+.listing-form input[type="number"],
+.listing-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.listing-form textarea {
+  min-height: 85px;
+  max-height: 200px;
+  resize: vertical;
+}
+
+.listing-form button[type="submit"] {
+  padding: 12px 20px;
+  margin-top: 10px;
+}
+
+.listing-form label {
+  flex-basis: 100%;
+}
+
+.listing-form #price {
+  flex: 0 0 60px;
+  width: 60px;
+}
+
+.listing-form input[type="file"] {
+  flex-basis: 100%;
+}
+
+/* existing listings section */
+.existing-listings {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 50px;
+}
+
+.existing-listings .listing {
+  flex: 0 0 220px;
+}
+
+/* boxes for each product listing */
+.product-listing {
+  flex: 0 0 210px;
+
+  padding: 20px;
+  background-color: #f0d6aa;
+  border: 2px solid #997446;
+  border-radius: 6px;
+
+  text-align: center;
 }

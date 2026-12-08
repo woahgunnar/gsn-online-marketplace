@@ -29,12 +29,10 @@ $listings = $stmt->fetchAll();
 
 <head>
     <meta charset="UTF-8" />
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
     <meta name="author" content="Gunnar Ashworth; modified by Sebastian Jeansonne" />
-    <meta name="description"
-          content="Manage your marketplace listings" />
+    <meta name="description" content="Manage your marketplace listings" />
 
     <title>Olde-Catalog - Your Listings</title>
 
@@ -48,185 +46,158 @@ $listings = $stmt->fetchAll();
 
 <body>
 
-<header>
-    <div class="header-content">
+    <header>
+        <div class="header-content">
 
-        <div class="logo-window">
-            <h1>
-                <a href="index.html">
-                    <img src="images/logo.webp"
-                         width="300"
-                         height="150"
-                         alt="logo" />
-                </a>
-            </h1>
+            <div class="logo-window">
+                <h1>
+                    <a href="index.html">
+                        <img src="images/logo.webp" width="300" height="150" alt="logo" />
+                    </a>
+                </h1>
+            </div>
+
+            <nav aria-label="Main navigation">
+                <a href="login.php">Sign in</a>
+                <a href="index.html">Browse</a>
+                <a href="messages.php">Messages</a>
+                <a href="profile.php" class="current-page">Profile</a>
+                <a href="cart.php">Cart</a>
+            </nav>
+
         </div>
+    </header>
 
-        <nav aria-label="Main navigation">
-            <a href="login.php">Sign in</a>
-            <a href="index.html">Browse</a>
-            <a href="messages.php">Messages</a>
-            <a href="profile.php" class="current-page">Profile</a>
-            <a href="cart.php">Cart</a>
-        </nav>
+    <main class="wooden-frame">
 
-    </div>
-</header>
+        <div class="parchment-panel">
 
-<main class="wooden-frame">
+            <img src="images/iron-rivet.webp" class="nail-left" alt="nail" />
+            <img src="images/iron-rivet.webp" class="nail-right" alt="nail" />
 
-    <div class="parchment-panel">
+            <div class="listings-header">
+                <h2>Create a New Listing</h2>
+                <a href="profile.php" class="leather-button">Back</a>
+            </div>
 
-        <img src="images/iron-rivet.webp"
-             class="nail-left" alt="nail" />
+            <section class="listing-form">
 
-        <img src="images/iron-rivet.webp"
-             class="nail-right" alt="nail" />
+                <?php if (isset($_GET['success'])): ?>
+                    <p class="success-message">
+                        Your product was successfully added!
+                    </p>
+                <?php endif; ?>
 
-        <a href="profile.php" class="leather-button">
-            Back
-        </a>
+                <?php if (isset($_GET['error'])): ?>
+                    <p class="error-message">
+                        Your product could not be added.
+                        Please check your information and try again.
+                    </p>
+                <?php endif; ?>
 
-        <section class="listing-form">
+                <form action="backend/add-product.php" method="POST" enctype="multipart/form-data">
 
-            <h1>Create a New Listing</h1>
+                    <label for="name">Product Name</label>
 
-            <?php if (isset($_GET['success'])): ?>
-                <p class="success-message">
-                    Your product was successfully added!
-                </p>
-            <?php endif; ?>
+                    <input type="text" id="name" name="name" maxlength="255" required />
 
-            <?php if (isset($_GET['error'])): ?>
-                <p class="error-message">
-                    Your product could not be added.
-                    Please check your information and try again.
-                </p>
-            <?php endif; ?>
+                    <label for="description">Description</label>
 
-            <form action="backend/add-product.php"
-                  method="POST"
-                  enctype="multipart/form-data">
+                    <textarea id="description" name="description" rows="5"></textarea>
 
-                <label for="name">Product Name</label>
+                    <label for="price">Price ($)</label>
 
-                <input type="text"
-                       id="name"
-                       name="name"
-                       maxlength="255"
-                       required />
+                    <input type="number" id="price" name="price" min="0" max="99999999.99" step="0.01" required />
 
-                <label for="description">Description</label>
+                    <label for="product_image">Product Image (must be under 5MB)</label>
+                    <input type="file" id="product_image" name="product_image" accept="image/jpeg,image/png,image/webp"
+                        required>
 
-                <textarea id="description"
-                          name="description"
-                          rows="5"></textarea>
+                    <button type="submit" class="leather-button">
+                        Add Listing
+                    </button>
 
-                <label for="price">Price ($)</label>
+                </form>
 
-                <input type="number"
-                       id="price"
-                       name="price"
-                       min="0"
-                       max="99999999.99"
-                       step="0.01"
-                       required />
-
-                <label for="product_image">Product Image</label>
-        	<input type="file"
-               		id="product_image"
-               		name="product_image"
-               		accept="image/jpeg,image/png,image/webp"
-               		required>
-
-                <button type="submit">
-                    Add Listing
-                </button>
-
-            </form>
-
-        </section>
-
-        <section class="existing-listings">
+            </section>
 
             <h2>Your Existing Listings</h2>
 
-            <?php if (count($listings) > 0): ?>
+            <section class="existing-listings">
 
-                <?php foreach ($listings as $listing): ?>
+                <?php if (count($listings) > 0): ?>
 
-                    <article class="product-listing">
+                    <?php foreach ($listings as $listing): ?>
 
-                        <h3>
-                            <?= htmlspecialchars(
-                                $listing['name'],
-                                ENT_QUOTES,
-                                'UTF-8'
-                            ) ?>
-                        </h3>
+                        <article class="product-listing">
 
-                        <img
-                            src="<?= htmlspecialchars(
+                            <h3>
+                                <?= htmlspecialchars(
+                                    $listing['name'],
+                                    ENT_QUOTES,
+                                    'UTF-8'
+                                ) ?>
+                            </h3>
+
+                            <img src="<?= htmlspecialchars(
                                 $listing['image_url'],
                                 ENT_QUOTES,
                                 'UTF-8'
-                            ) ?>"
-                            alt="<?= htmlspecialchars(
-                                $listing['name'],
-                                ENT_QUOTES,
-                                'UTF-8'
-                            ) ?>"
-                            width="200"
-                        />
+                            ) ?>" alt="<?= htmlspecialchars(
+                                 $listing['name'],
+                                 ENT_QUOTES,
+                                 'UTF-8'
+                             ) ?>" width="200" />
 
-                        <p>
-                            <?= nl2br(htmlspecialchars(
-                                $listing['description'] ?? '',
-                                ENT_QUOTES,
-                                'UTF-8'
-                            )) ?>
-                        </p>
+                            <p>
+                                <?= nl2br(htmlspecialchars(
+                                    $listing['description'] ?? '',
+                                    ENT_QUOTES,
+                                    'UTF-8'
+                                )) ?>
+                            </p>
 
-                        <p>
-                            Price: $
-                            <?= htmlspecialchars(
-                                $listing['price'],
-                                ENT_QUOTES,
-                                'UTF-8'
-                            ) ?>
-                        </p>
+                            <p>
+                                Price: $
+                                <?= htmlspecialchars(
+                                    $listing['price'],
+                                    ENT_QUOTES,
+                                    'UTF-8'
+                                ) ?>
+                            </p>
 
-                        <p>
-                            Listed:
-                            <?= htmlspecialchars(
-                                $listing['created_at'],
-                                ENT_QUOTES,
-                                'UTF-8'
-                            ) ?>
-                        </p>
+                            <p>
+                                Listed:
+                                <?= htmlspecialchars(
+                                    $listing['created_at'],
+                                    ENT_QUOTES,
+                                    'UTF-8'
+                                ) ?>
+                            </p>
 
-                    </article>
+                        </article>
 
-                <?php endforeach; ?>
+                    <?php endforeach; ?>
 
-            <?php else: ?>
+                <?php else: ?>
 
-                <p>You haven't created any listings yet.</p>
+                    <p>You haven't created any listings yet.</p>
 
-            <?php endif; ?>
+                <?php endif; ?>
 
-        </section>
+            </section>
 
-    </div>
+        </div>
 
-</main>
+    </main>
 
-<footer>
-    <div class="footer-content">
-        <p>&copy; 2026 Olde-Catalog</p>
-        <a href="support.html">Help & Support</a>
-    </div>
-</footer>
+    <footer>
+        <div class="footer-content">
+            <p>&copy; 2026 Olde-Catalog</p>
+            <a href="support.html">Help & Support</a>
+        </div>
+    </footer>
 
 </body>
+
 </html>
