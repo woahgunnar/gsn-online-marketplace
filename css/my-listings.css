@@ -101,3 +101,10 @@
 
   text-align: center;
 }
+
+.sold-label {
+  color: darkred;
+  font-weight: bold;
+  margin-top: 10px;
+  text-transform: uppercase;
+}

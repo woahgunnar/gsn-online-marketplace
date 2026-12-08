@@ -13,7 +13,7 @@ $userID = (int) $_SESSION['user_id'];
 
 // Retrieve this user's products
 $sql = "SELECT product_id, name, description, price,
-               image_url, created_at
+               image_url, created_at, is_sold
         FROM products
         WHERE user_id = :user_id
         ORDER BY created_at DESC";
@@ -165,6 +165,11 @@ $listings = $stmt->fetchAll();
                                     'UTF-8'
                                 ) ?>
                             </p>
+
+                            <!-- display sold if the item is sold -->
+                            <?php if ($listing["is_sold"]): ?>
+                                <p class="sold-label">Sold</p>
+                            <?php endif; ?>
 
                             <p>
                                 Listed:

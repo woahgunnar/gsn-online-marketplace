@@ -18,6 +18,12 @@ $stmt = $pdo->prepare($sql);
 $stmt->execute(["user_id" => $_SESSION["user_id"]]);
 
 $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+// total cost calculation
+$total = 0;
+foreach ($items as $item) {
+  $total += $item["price"] * $item["quantity"];
+}
 ?>
 
 <!doctype html>
@@ -116,14 +122,18 @@ $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
           <div class="summary-details">
             <strong>Total</strong>
-            <strong>$40.00</strong>
+            <strong>$<?= number_format($total, 2) ?></strong>
           </div>
 
-          <div class="checkout-button">
-            <button type="button" class="leather-button">
+          <form action="backend/cart-handler.php" method="post"
+            onsubmit="return confirm('This will simulate acheckout. No purchase or payment will occur.');">
+
+            <input type="hidden" name="action" value="checkout">
+
+            <button type="submit" class="leather-button">
               Proceed to Checkout
             </button>
-          </div>
+          </form>
         </section>
       </div>
     </div>

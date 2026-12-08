@@ -11,8 +11,11 @@ if ($search === "") {
 $sql = "
     SELECT product_id, name, description, price, image_url
     FROM products
-    WHERE name LIKE :name_search
-    OR description LIKE :description_search
+    WHERE is_sold = 0
+    AND (
+        name LIKE :name_search
+        OR description LIKE :description_search
+    )
 ";
 
 $stmt = $pdo->prepare($sql);
@@ -30,6 +33,7 @@ if (count($results) === 0) {
 
 foreach ($results as $item) {
 
+    $productId = (int) $item["product_id"];
     $name = htmlspecialchars($item["name"]);
     $description = htmlspecialchars($item["description"]);
     $price = number_format($item["price"], 2);
@@ -45,6 +49,15 @@ foreach ($results as $item) {
             <h4>$name</h4>
             <p>$description</p>
             <p class='product-price'>$$price</p>
+
+            <form action='backend/cart-handler.php' method='post'>
+                <input type='hidden' name='action' value='add'>
+                <input type='hidden' name='product_id' value='$productId'>
+
+                <button type='submit' class='leather-button'>
+                    Add to Cart
+                </button>
+            </form>
         </li>
     ";
 }
