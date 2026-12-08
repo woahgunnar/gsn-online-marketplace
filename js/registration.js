@@ -87,9 +87,8 @@ form.addEventListener("submit", async function (event) {
       return;
     }
 
-  showResponse(message);
-
-  form.reset();
+    // redirect the user to the login page after registration
+    window.location.href = "login.html";
 
 } catch(error) {
   console.error(error);
