@@ -53,8 +53,8 @@ if (!isset($_SESSION["user_id"])) {
   <!-- MAIN CONTENT -->
   <main class="wooden-frame">
     <div class="parchment-panel">
-      <img src="images/iron-rivet.png" class="nail-left" alt="nail" />
-      <img src="images/iron-rivet.png" class="nail-right" alt="nail" />
+      <img src="images/iron-rivet.webp" class="nail-left" alt="nail" />
+      <img src="images/iron-rivet.webp" class="nail-right" alt="nail" />
 
       <!-- profile info container -->
       <section class="profile-info">

@@ -15,7 +15,7 @@ body {
   flex-direction: column;
   min-height: 100vh;
 
-  background-image: url("../images/background-stone.jpg");
+  background-image: url("../images/background-stone.webp");
   font-family: "Times New Roman", Times, serif;
   margin: 0;
 }
@@ -44,7 +44,7 @@ button {
   display: inline-block;
   padding: 15px 20px;
 
-  background-image: url("../images/button-leather.jpg");
+  background-image: url("../images/button-leather.webp");
   background-position: center;
   background-size: cover;
 

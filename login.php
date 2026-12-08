@@ -50,8 +50,8 @@ if (isset($_SESSION["user_id"])) {
   <!-- MAIN CONTENT -->
   <main class="wooden-frame">
     <div class="parchment-panel">
-      <img src="images/iron-rivet.png" class="nail-left" alt="" />
-      <img src="images/iron-rivet.png" class="nail-right" alt="" />
+      <img src="images/iron-rivet.webp" class="nail-left" alt="" />
+      <img src="images/iron-rivet.webp" class="nail-right" alt="" />
 
       <!-- page heading -->
       <div class="login-heading">

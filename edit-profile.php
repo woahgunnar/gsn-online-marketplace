@@ -56,8 +56,8 @@ if (!isset($_SESSION["user_id"])) {
   <!-- MAIN CONTENT -->
   <main class="wooden-frame">
     <div class="parchment-panel">
-      <img src="images/iron-rivet.png" class="nail-left" alt="nail" />
-      <img src="images/iron-rivet.png" class="nail-right" alt="nail" />
+      <img src="images/iron-rivet.webp" class="nail-left" alt="nail" />
+      <img src="images/iron-rivet.webp" class="nail-right" alt="nail" />
 
       <div class="settings-header">
         <h2>Edit Your Ledger</h2>
@@ -106,8 +106,8 @@ if (!isset($_SESSION["user_id"])) {
       <!-- includes common restraints for usernames -->
       <dialog id="username-dialog">
         <div class="parchment-panel">
-          <img src="images/iron-rivet.png" class="nail-left" alt="nail" />
-          <img src="images/iron-rivet.png" class="nail-right" alt="nail" />
+          <img src="images/iron-rivet.webp" class="nail-left" alt="nail" />
+          <img src="images/iron-rivet.webp" class="nail-right" alt="nail" />
           <h2>Change username</h2>
 
           <form id="username-form" action="backend/change-username.php" method="post">

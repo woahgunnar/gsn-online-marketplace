@@ -77,10 +77,10 @@ $listings = $stmt->fetchAll();
 
     <div class="parchment-panel">
 
-        <img src="images/iron-rivet.png"
+        <img src="images/iron-rivet.webp"
              class="nail-left" alt="nail" />
 
-        <img src="images/iron-rivet.png"
+        <img src="images/iron-rivet.webp"
              class="nail-right" alt="nail" />
 
         <a href="profile.php" class="leather-button">
