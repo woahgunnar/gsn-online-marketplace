@@ -1,3 +1,13 @@
+<?php
+// if the user isn't logged in, take them to the login page
+session_start();
+
+if (!isset($_SESSION["user_id"])) {
+  header("Location: login.php");
+  exit();
+}
+?>
+
 <!doctype html>
 <html lang="en">
   <head>
@@ -31,7 +41,7 @@
         <nav aria-label="Main navigation">
           <a href="login.php">Sign in</a>
           <a href="index.html">Browse</a>
-          <a href="messages.html" aria-current="page">Messages</a>
+          <a href="messages.php" aria-current="page">Messages</a>
           <a href="profile.php">Profile</a>
           <a href="cart.php">Cart</a>
         </nav>

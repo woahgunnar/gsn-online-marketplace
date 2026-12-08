@@ -46,7 +46,7 @@ if (!isset($_SESSION["user_id"])) {
       <nav aria-label="Main navigation">
         <a href="login.php">Sign in</a>
         <a href="index.html">Browse</a>
-        <a href="messages.html">Messages</a>
+        <a href="messages.php">Messages</a>
         <a href="profile.php" class="current-page">Profile</a>
         <a href="cart.php">Cart</a>
       </nav>
