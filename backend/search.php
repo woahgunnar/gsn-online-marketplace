@@ -8,7 +8,7 @@ if ($search === "") {
     $sql = "
         SELECT product_id, name, description, price, image_url
         FROM products
-        WHERE is_sold = TRUE
+        WHERE is_sold = 0
         ORDER BY RAND()
         LIMIT 15
     ";
@@ -17,7 +17,7 @@ if ($search === "") {
     $sql = "
         SELECT product_id, name, description, price, image_url
         FROM products
-        WHERE is_sold = TRUE
+        WHERE is_sold = 0
         AND (
             name LIKE :name_search
             OR description LIKE :description_search
