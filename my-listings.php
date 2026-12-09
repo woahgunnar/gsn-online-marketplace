@@ -110,7 +110,7 @@ $listings = $stmt->fetchAll();
                     <input type="number" id="price" name="price" min="0" max="99999999.99" step="0.01" required />
 
                     <label for="product_image">Product Image (must be under 5MB)</label>
-                    <input type="file" id="product_image" name="product_image" accept="image/jpeg,image/png,image/webp"
+                    <input type="file" id="product_image" name="product_image" accept="image/jpeg,image/png,image/webp,image/gif""
                         required>
 
                     <button type="submit" class="leather-button">
