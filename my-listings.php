@@ -89,6 +89,11 @@ $listings = $stmt->fetchAll();
                 <?php endif; ?>
 
                 <?php if (isset($_GET['error'])): ?>
+                    <?php if ($_GET["error"] === "invalid_type"): ?>
+                        <p class="error-message">
+                            Invalid file type. Please upload a JPG, PNG, WebP, or GIF image.
+                        </p>
+                    <?php endif; ?>
                     <p class="error-message">
                         Your product could not be added.
                         Please check your information and try again.
