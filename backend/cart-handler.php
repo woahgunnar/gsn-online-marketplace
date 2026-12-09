@@ -38,6 +38,18 @@ elseif ($action === "remove") {
 }
 // action to checkout
 elseif ($action === "checkout") {
+    // mark purchased products as sold
+    $sql = "UPDATE products
+            SET is_sold = 1
+            WHERE product_id IN (
+                SELECT product_id
+                FROM cart_items
+                WHERE user_id = :user_id
+            )";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute(["user_id" => $userId]);
+
     $sql = "DELETE FROM cart_items
                 WHERE user_id = :user_id";
 }
