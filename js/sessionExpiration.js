@@ -1,20 +1,20 @@
 let inactivityTimer;
-const timeout = 15 * 60 * 1000;
+const timeout = 15 * 60 * 1000; // 15 minutes in milliseconds
 
 function resetTimer() {
 
     clearTimeout(inactivityTimer);
     inactivityTimer = setTimeout(logout, timeout);
 
-    fetch("backend/sessionExpiration.php", {
-        method: "POST"
-    });
-
 }
 
 function logout() {
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = "backend/logout.php";
 
-    window.location.href = "backend/logout.php";
+    document.body.appendChild(form);
+    form.submit();
 }
 
 
