@@ -8,6 +8,8 @@ let searchController;
 
 // Search database
 async function searchDatabase(search) {
+    search = search.trim();
+
     if (searchController) {
         searchController.abort();
     }
@@ -30,7 +32,9 @@ async function searchDatabase(search) {
 
         const data = await response.text();
         
-        resultsHeading.textContent = `Search Results for "${search}"`;
+        resultsHeading.textContent = search
+            ? `Search Results for "${search}"`
+            : "Random Products";
         results.innerHTML = data;
         resultsMessage.textContent = "";
         
@@ -39,6 +43,10 @@ async function searchDatabase(search) {
         }
 
     } catch (error) {
+        if (error.name === "AbortError") {
+            return;
+        }
+
         console.error("Search error:", error);
         resultsMessage.textContent = "Unable to retrieve products.";
     }
@@ -49,29 +57,18 @@ searchForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const search = searchInput.value.trim();
-
-    if (search === "") {
-
-        results.innerHTML = "";
-
-        resultsHeading.textContent = "Search Results";
-
-        resultsMessage.textContent = "Please enter a search term.";
-
-        return;
-    }
-
     searchDatabase(search);
+});
+
+searchInput.addEventListener("input", function() {
+    if (searchInput.value.trim() === "") {
+        searchDatabase("");
+    }
 });
 
 const params = new URLSearchParams(window.location.search);
 
 const query = params.get("searchbar");
 
-if (query && query.trim() !== "") {
-
-    searchInput.value = query;
-
-    searchDatabase(query);
-
-}
+searchInput.value = query || "";
+searchDatabase(searchInput.value);
