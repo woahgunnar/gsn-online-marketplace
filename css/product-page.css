@@ -1,0 +1,120 @@
+.product-page-heading {
+  margin-bottom: 30px;
+}
+
+.product-status {
+  text-align: center;
+  color: #5b4029;
+  font-style: italic;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.product-details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr);
+  align-items: start;
+  gap: 35px;
+}
+
+.product-media-column {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.product-image-box {
+  display: grid;
+  min-height: 340px;
+  padding: 18px;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.35);
+  border: 8px solid #654321;
+  border-radius: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.35);
+}
+
+.product-detail-image {
+  display: block;
+  width: 100%;
+  max-height: 650px;
+  object-fit: contain;
+}
+
+.product-price-box {
+  padding: 16px 20px;
+  color: #382415;
+  text-align: center;
+  background-image: url("../images/background-parchment.webp");
+  background-size: 512px 512px;
+  border: 3px solid #a98450;
+  box-shadow: inset 0 0 18px #94703d;
+}
+
+.product-price-box span {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.description-box {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 16px;
+  min-height: 400px;
+  padding: 22px;
+  background-image: url("../images/wood-grain-background.png");
+  border: 3px solid #3d1b03;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5);
+}
+
+.description-box h2 {
+  margin: 0;
+  color: #f5dfb5;
+}
+
+.parchment-panel-description {
+  flex: 1;
+  padding: 20px;
+  color: #382415;
+  text-align: left;
+  background-image: url("../images/background-parchment.webp");
+  background-size: 512px 512px;
+  border: 3px solid #a98450;
+  box-shadow: inset 0 0 25px #94703d;
+}
+
+.parchment-panel-description h3 {
+  margin: 0 0 12px;
+  font-size: 26px;
+}
+
+.product-detail-price {
+  margin: 8px 0 0;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+#add-to-cart-form {
+  margin-top: auto;
+  text-align: left;
+}
+
+#add-to-cart-form .leather-button {
+  min-width: 180px;
+  font: inherit;
+  font-weight: bold;
+}
+
+@media (max-width: 700px) {
+  .product-details {
+    grid-template-columns: 1fr;
+  }
+
+  .product-detail-image {
+    max-height: 450px;
+  }
+}
