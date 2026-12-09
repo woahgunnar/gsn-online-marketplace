@@ -13,7 +13,7 @@ $userID = (int) $_SESSION['user_id'];
 
 // Retrieve this user's products
 $sql = "SELECT product_id, name, description, price,
-               image_url, created_at, is_sold
+               image_url, created_at
         FROM products
         WHERE user_id = :user_id
         ORDER BY created_at DESC";
@@ -89,11 +89,6 @@ $listings = $stmt->fetchAll();
                 <?php endif; ?>
 
                 <?php if (isset($_GET['error'])): ?>
-                    <?php if ($_GET["error"] === "invalid_type"): ?>
-                        <p class="error-message">
-                            Invalid file type. Please upload a JPG, PNG, WebP, or GIF image.
-                        </p>
-                    <?php endif; ?>
                     <p class="error-message">
                         Your product could not be added.
                         Please check your information and try again.
@@ -115,7 +110,7 @@ $listings = $stmt->fetchAll();
                     <input type="number" id="price" name="price" min="0" max="99999999.99" step="0.01" required />
 
                     <label for="product_image">Product Image (must be under 5MB)</label>
-                    <input type="file" id="product_image" name="product_image" accept="image/jpeg,image/png,image/webp,image/gif""
+                    <input type="file" id="product_image" name="product_image" accept="image/jpeg,image/png,image/webp"
                         required>
 
                     <button type="submit" class="leather-button">
@@ -170,11 +165,6 @@ $listings = $stmt->fetchAll();
                                     'UTF-8'
                                 ) ?>
                             </p>
-
-                            <!-- display sold if the item is sold -->
-                            <?php if ($listing["is_sold"]): ?>
-                                <p class="sold-label">Sold</p>
-                            <?php endif; ?>
 
                             <p>
                                 Listed:
