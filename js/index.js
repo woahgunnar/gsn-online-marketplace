@@ -1,49 +1,27 @@
-//Replaceable string list (meant to select items and columns from the database)
-//Links to the products and images have temporary placeholders for now.
-const recommended = [
-  {
-    name: "Goody gumdrops",
-    link: "index.html",
-    img: "images/icon-cart.jpg",
-  },
-  {
-    name: "Goober guts",
-    link: "index.html",
-    img: "images/icon-cart.jpg",
-  },
-  {
-    name: "Scooby Snacks",
-    link: "index.html",
-    img: "images/icon-cart.jpg",
-  },
-  {
-    name: "Krabby patty",
-    link: "index.html",
-    img: "images/icon-cart.jpg",
-  },
-  {
-    name: "Shrek bath water",
-    link: "index.html",
-    img: "images/icon-cart.jpg",
-  },
-  {
-    name: "placeholder",
-    link: "index.html",
-    img: "images/icon-cart.jpg",
-  },
-];
+const results = document.getElementById("results");
+const resultsMessage = document.getElementById("results-message");
 
-const recommendeditems = document.querySelector(".browse-catalog");
+async function loadRandomProducts() {
+  try {
+    const response = await fetch("backend/search.php?search=");
 
-//Dynamically resizing list reads from the string above and creates an individual <a></a> below line 26 of the .html
-recommended.forEach((item) => {
-  const link = document.createElement("a");
-  const picture = document.createElement("img");
-  link.textContent = item.name;
-  link.href = item.link;
-  picture.src = item.img;
-  picture.width = 150;
-  picture.height = 150;
-  link.appendChild(picture);
-  recommendeditems.appendChild(link);
-});
+    if (!response.ok) {
+      throw new Error("Failed to retrieve products.");
+    }
+
+    const products = await response.text();
+
+    if (products.trim() === "") {
+      resultsMessage.textContent = "No products are available right now.";
+      return;
+    }
+
+    results.innerHTML = products;
+    resultsMessage.textContent = "";
+  } catch (error) {
+    console.error("Product load error:", error);
+    resultsMessage.textContent = "Unable to retrieve products.";
+  }
+}
+
+loadRandomProducts();
