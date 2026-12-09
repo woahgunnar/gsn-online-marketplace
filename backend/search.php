@@ -5,25 +5,31 @@ require_once __DIR__ . "/db.php";
 $search = trim($_GET["search"] ?? "");
 
 if ($search === "") {
-    exit;
+    $sql = "
+        SELECT product_id, name, description, price, image_url
+        FROM products
+        WHERE is_sold = TRUE
+        ORDER BY RAND()
+        LIMIT 15
+    ";
+    $stmt = $pdo->query($sql);
+} else {
+    $sql = "
+        SELECT product_id, name, description, price, image_url
+        FROM products
+        WHERE is_sold = TRUE
+        AND (
+            name LIKE :name_search
+            OR description LIKE :description_search
+        )
+    ";
+
+    $stmt = $pdo->prepare($sql);
+    $stmt->execute([
+        "name_search" => "%" . $search . "%",
+        "description_search" => "%" . $search . "%"
+    ]);
 }
-
-$sql = "
-    SELECT product_id, name, description, price, image_url
-    FROM products
-    WHERE is_sold = 0
-    AND (
-        name LIKE :name_search
-        OR description LIKE :description_search
-    )
-";
-
-$stmt = $pdo->prepare($sql);
-
-$stmt->execute([
-    "name_search" => "%" . $search . "%",
-    "description_search" => "%" . $search . "%"
-]);
 
 $results = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
