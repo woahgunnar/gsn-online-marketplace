@@ -1,9 +1,9 @@
 <?php
 
-$host = "mysql-olde-catalog.alwaysdata.net";
-$dbname = "olde-catalog_db";
-$username = "olde-catalog";
-$password = "imaloner1212";
+$host = "localhost";
+$dbname = "olde_catalog";
+$username = "root";
+$password = "";
 
 try {
     $pdo = new PDO(
