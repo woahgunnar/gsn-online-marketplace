@@ -73,6 +73,15 @@
     margin-bottom: 15px;
 }
 
+.product-link {
+    display: block;
+}
+
+.product-link:focus-visible {
+    outline: 3px solid #382415;
+    outline-offset: 3px;
+}
+
 .product-box h4 {
     font-size: 24px;
 

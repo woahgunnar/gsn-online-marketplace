@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Product details from the Olde Catalog" />
+    <title>Olde-Catalog - Product</title>
+
+    <link rel="stylesheet" href="css/global.css" />
+    <link rel="stylesheet" href="css/header-footer.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/product-page.css" />
+
+    <script src="js/product-page.js" defer></script>
+  </head>
+
+  <body>
+    <header>
+      <div class="header-content">
+        <div class="logo-window">
+          <h1>
+            <a href="index.html">
+              <img src="images/logo.webp" width="300" height="150" alt="Olde-Catalog" />
+            </a>
+          </h1>
+        </div>
+
+        <nav aria-label="Main navigation">
+          <a href="login.php">Sign in</a>
+          <a href="index.html">Browse</a>
+          <a href="messages.php">Messages</a>
+          <a href="profile.php">Profile</a>
+          <a href="cart.php">Cart</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wooden-frame">
+      <div class="parchment-panel">
+        <img src="images/iron-rivet.webp" class="nail-left" alt="" />
+        <img src="images/iron-rivet.webp" class="nail-right" alt="" />
+        <h2 class="product-page-heading">See something you like?</h2>
+
+        <p id="product-status" class="product-status" role="status">Loading product...</p>
+
+        <section id="product-details" class="product-details" hidden>
+          <div class="product-media-column">
+            <div class="product-image-box">
+              <img id="product-image" class="product-detail-image" alt="" />
+            </div>
+            <div class="product-price-box">
+              <span>Price</span>
+              <p id="product-price" class="product-detail-price"></p>
+            </div>
+          </div>
+
+          <div class="description-box">
+            <h2>Description</h2>
+            <div class="parchment-panel-description">
+              <div>
+                <h3 id="product-name"></h3>
+                <p id="product-description"></p>
+              </div>
+            </div>
+
+            <form id="add-to-cart-form" action="backend/cart-handler.php" method="post" hidden>
+              <input type="hidden" name="action" value="add" />
+              <input id="cart-product-id" type="hidden" name="product_id" />
+              <button type="submit" class="leather-button">Add to Cart</button>
+            </form>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <div class="footer-content">
+        <p>&copy; 2026 Olde-Catalog</p>
+        <a href="support.html">Help &amp; Support</a>
+      </div>
+    </footer>
+  </body>
+</html>

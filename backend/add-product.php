@@ -55,8 +55,14 @@ if($image["size"] > 5 * 1024 * 1024) {
     exit();
 }
 
-$allowedTypes = ["image/jpeg" => "jpg", "image/png" => "png", "image/webp" => "webp"];
+$allowedTypes = ["image/jpeg" => "jpg", "image/png" => "png", "image/webp" => "webp", "image/gif"  => "gif"];
 $mimeType = (new finfo(FILEINFO_MIME_TYPE))->file($image["tmp_name"]);
+
+// reject files with unsupported MIME types
+if (!isset($allowedTypes[$mimeType])) {
+    header("Location: ../my-listings.php?error=invalid_type");
+    exit();
+}
 
 $uploadDir = __DIR__ . "/../product-images/";
 if (!is_dir($uploadDir) && !mkdir($uploadDir, 0755 , true)) {

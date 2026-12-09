@@ -41,11 +41,13 @@ foreach ($results as $item) {
 
     echo "
         <li class='product-box'>
-            <img 
-                src='$image' 
-                alt='$name' 
-                class='product-image'
-            >
+            <a class='product-link' href='product-page.html?product_id=$productId' aria-label='View $name'>
+                <img
+                    src='$image'
+                    alt='$name'
+                    class='product-image'
+                >
+            </a>
             <h4>$name</h4>
             <p>$description</p>
             <p class='product-price'>$$price</p>
