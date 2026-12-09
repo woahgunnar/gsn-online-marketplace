@@ -12,6 +12,7 @@
     <link rel="stylesheet" href="css/header-footer.css" />
     <link rel="stylesheet" href="css/main.css" />
     <link rel="stylesheet" href="css/index.css" />
+    <link rel="stylesheet" href="css/search.css" />
 
     <script src="js/index.js" defer></script>
     <script src="js/sessionExpiration.js"></script>
@@ -63,8 +64,10 @@
         </form>
 
         <!-- listings -->
-        <section class="catalog-section">
-          <div class="browse-catalog"></div>
+        <section class="results-section">
+          <h3 id="results-heading">Recommended</h3>
+          <ul class="search-results" id="results"></ul>
+          <p class="results-message" id="results-message" role="status">Loading products...</p>
         </section>
       </div>
     </main>
